@@ -1,0 +1,44 @@
+import java.util.Scanner;
+import java.util.Locale;
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in).useLocale(Locale.US);
+
+        System.out.print("Введите x (|x| < 1): ");
+        double x = scanner.nextDouble();
+
+        System.out.print("Введите количество слагаемых n: ");
+        int n = scanner.nextInt();
+        double e = 2.7;
+
+        scanner.close();
+
+        if (Math.abs(x) >= 1) {
+            System.out.println("Ошибка: |x| должен быть < 1");
+            return;
+        }
+
+        double sumN = 0;
+        double sumE = 0;
+        double sumE10 = 0;
+        double an = 0;
+
+        for (int i = 1; i <= n; i++) {
+            if (i == 1) {
+                an = -x;
+            } else {
+                an = an * x * (i - 1) / i;
+            }
+            sumN += an;
+            if (Math.abs(an) > e) {
+                sumE += an;
+            }
+            if (Math.abs(an) > e / 10) {
+                sumE10 += an;
+            }
+        }
+        double mathValue = Math.log(1 - x);
+        System.out.println("\nРезультаты для ряда ln(1-x):");
+        System.out.println("Сумма " + n + " слагаемых: " + sumN);
+    }
+}
